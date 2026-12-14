@@ -20,6 +20,7 @@ export function loadData() {
     return {
       stickers: saved.stickers || [],
       records: saved.records || [],
+      dailyDone: saved.dailyDone || '',
       settings: { name: '', sound: true, limit: 15, ...(saved.settings || {}) }
     };
   } catch { return { stickers: [], records: [], settings: { name: '', sound: true, limit: 15 } }; }
