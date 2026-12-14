@@ -14,6 +14,10 @@ export function makeSeikatsu(r, index = 0) {
     return { subject: 'seikatsu', type: 'sequence', text: 'さいしょは どれかな？ じゅんばんに さわってね', steps, answer: order.join(','), content: `順番 ${set[0]}` };
   }
   if (kind === 1) { const season = pick([['はる', '🌸'], ['なつ', '🌻'], ['あき', '🍁'], ['ふゆ', '⛄']], r); return { subject: 'seikatsu', type: 'season', text: `${season[0]}の ものは どれかな？`, choices: [['はる', '🌸'], ['なつ', '🌻'], ['あき', '🍁'], ['ふゆ', '⛄']], answer: season[0], content: `季節 ${season[0]}` }; }
-  if (kind === 2) { const q = pick([['あさ、なんて いう？', 'おはよう'], ['ごはんの まえは？', 'いただきます'], ['ねる まえは？', 'おやすみ']], r); return { subject: 'seikatsu', type: 'greeting', text: q[0], choices: ['おはよう', 'いただきます', 'おやすみ'], answer: q[1], content: `あいさつ ${q[1]}` }; }
+  if (kind === 2) {
+    const q = pick([['おはよう', '☀️ あさ'], ['いただきます', '🍚 ごはんの まえ'], ['おやすみ', '🌙 ねる まえ']], r);
+    const choices = [['おはよう', '☀️', 'あさ'], ['いただきます', '🍚', 'ごはんの まえ'], ['おやすみ', '🌙', 'ねる まえ']];
+    return { subject: 'seikatsu', type: 'greeting', text: `「${q[0]}」は いつ いうかな？`, voice: `「${q[0]}」は いつ いうかな？ えを えらんでね`, choices, answer: q[0], answerText: q[0], content: `あいさつ ${q[0]}` };
+  }
   const item = pick([['りんご', '🍎'], ['くつ', '👟'], ['えんぴつ', '✏️'], ['ぼうし', '🧢']], r); return { subject: 'seikatsu', type: 'name', text: `「${item[0]}」を さわってね`, choices: [['りんご', '🍎'], ['くつ', '👟'], ['えんぴつ', '✏️'], ['ぼうし', '🧢']], answer: item[0], content: `ものの名前 ${item[0]}` };
 }

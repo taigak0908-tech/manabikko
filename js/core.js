@@ -27,11 +27,19 @@ export function loadData() {
 }
 export const saveData = (data) => localStorage.setItem(KEY, JSON.stringify(data));
 
+let voices = [];
+function japaneseVoice() {
+  voices = window.speechSynthesis?.getVoices?.() || voices;
+  return voices.find((voice) => /ja/i.test(voice.lang) && /kyoko|o-ren|oren|japanese/i.test(voice.name))
+    || voices.find((voice) => /ja/i.test(voice.lang)) || null;
+}
+if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', () => { voices = speechSynthesis.getVoices(); });
 export function speak(text, data) {
-  if (!data.settings.sound || !('speechSynthesis' in window)) return;
+  if (!data.settings.sound || !('speechSynthesis' in window) || !text) return;
   speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'ja-JP'; utterance.rate = 0.9;
+  const utterance = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, ''));
+  utterance.lang = 'ja-JP'; utterance.rate = 0.85; utterance.pitch = 1.1;
+  const voice = japaneseVoice(); if (voice) utterance.voice = voice;
   speechSynthesis.speak(utterance);
 }
 export function beep(ok, data) {
